@@ -31,8 +31,7 @@ function Menu({ k, setK }) {
   const [dish, setDish] = useState(null);
   const activePhoto =
     (k === "Chef's Specials" && dish && CHEF_PHOTOS[dish]) ||
-    (dish && DISH_PHOTOS[dish]) ||
-    PHOTOS[k];
+    (dish && DISH_PHOTOS[dish]);
   const activeLabel = dish || k;
   return (
     <section className="sec" id="menu">
@@ -65,8 +64,7 @@ function Menu({ k, setK }) {
             {MENU[k].map((n) => {
               const photo =
                 (k === "Chef's Specials" && CHEF_PHOTOS[n]) ||
-                DISH_PHOTOS[n] ||
-                PHOTOS[k];
+                DISH_PHOTOS[n];
               return (
                 <li
                   key={n}
@@ -210,13 +208,15 @@ export default function App() {
                   onClick={() => goMenu(key)}
                   aria-label={"Open " + label + " menu"}
                 >
-                  <div className="card-img">
-                    <img
-                      src={PHOTOS[key]}
-                      alt={label + " dishes"}
-                      loading="lazy"
-                    />
-                  </div>
+                  {PHOTOS[key] ? (
+                    <div className="card-img">
+                      <img
+                        src={PHOTOS[key]}
+                        alt={label + " dishes"}
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : null}
                   <div className="card-foot">
                     <span>{label}</span>
                     <b aria-hidden="true">→</b>
@@ -339,13 +339,15 @@ export default function App() {
             <ul>
               {MENU["Chef's Specials"].map((x) => (
                 <li key={x}>
-                  <div className="chef-pic">
-                    <img
-                      src={CHEF_PHOTOS[x] || DISH_PHOTOS[x]}
-                      alt={x}
-                      loading="lazy"
-                    />
-                  </div>
+                  {(CHEF_PHOTOS[x] || DISH_PHOTOS[x]) && (
+                    <div className="chef-pic">
+                      <img
+                        src={CHEF_PHOTOS[x] || DISH_PHOTOS[x]}
+                        alt={x}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
                   <span>{x}</span>
                 </li>
               ))}

@@ -95,7 +95,6 @@ export const PHOTOS = {
     "Lunch: Mane Oota Meals": "/images/fish-meals.jpg",
     "Mangalorean Specials": "/images/chicken-kabab.jpg",
     "Hot Beverages": "/images/tea.jpg",
-    "Cold Beverages": "/images/tea.jpg",
     "Chef's Specials": "/images/neer-dosa-chicken-pulimunchi.jpg",
 };
 export const DISH_PHOTOS = {
